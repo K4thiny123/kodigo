@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kodigo — Template number at reference code</title>
+  <meta name="description" content="Gumawa ng auto-generated na number mula sa template at kumuha ng natatanging reference code kapag nagamit ang Gmail.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C84B31'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' text-anchor='middle' fill='%23F6F3EC'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#itaas">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>Kodigo</span>
+      </a>
+      <nav class="site-nav" aria-label="Pangunahing menu">
+        <a href="#gumawa">Gumawa</a>
+        <a href="#talaan">Talaan <span class="nav-count" id="nav-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="itaas" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">REFERENCE CODE GENERATOR</p>
+      <h1 id="hero-title">Isang template.<br>Isang Gmail.<br><em>Isang code.</em></h1>
+      <p class="hero-copy">Maglagay ng pattern para sa auto-generated na number, pagkatapos gamitin ang Gmail. Lalabas agad ang natatanging code para sa iyong records.</p>
+    </section>
+
+    <section class="workspace" id="gumawa" aria-label="Tagabuo ng code">
+      <div class="panel step-template">
+        <div class="step-head">
+          <span class="step-no">01</span>
+          <h2>Template ng number</h2>
+        </div>
+        <label class="field-label" for="template">Pattern</label>
+        <input class="text-input mono" id="template" type="text" value="INV-YYYY-####" spellcheck="false" autocomplete="off" aria-describedby="token-help">
+        <div class="presets" role="group" aria-label="Mga halimbawa ng template">
+          <button type="button" class="chip" data-template="INV-YYYY-####">INV-YYYY-####</button>
+          <button type="button" class="chip" data-template="REF-AAA-####">REF-AAA-####</button>
+          <button type="button" class="chip" data-template="ORD-DDMMYY-####">ORD-DDMMYY-####</button>
+          <button type="button" class="chip" data-template="+63###-###-####">+63###-###-####</button>
+        </div>
+        <p class="hint" id="token-help"><span class="mono">#</span> digit · <span class="mono">A</span> letra · <span class="mono">X</span> digit o letra · <span class="mono">YYYY MM DD YY</span> petsa</p>
+
+        <div class="generated-box">
+          <span class="box-label">Auto-generated na number</span>
+          <div class="box-row">
+            <output class="generated-number mono" id="generated-number" aria-live="polite"></output>
+            <button type="button" class="btn btn-ghost" id="reroll">Baguhin</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel step-gmail">
+        <div class="step-head">
+          <span class="step-no">02</span>
+          <h2>Gamitin ang Gmail</h2>
+        </div>
+        <label class="field-label" for="gmail">Gmail address</label>
+        <input class="text-input" id="gmail" type="email" inputmode="email" placeholder=" pangalan@gmail.com" autocomplete="email" spellcheck="false" aria-describedby="gmail-status">
+        <p class="status" id="gmail-status" role="status" aria-live="polite">Ilagay ang Gmail para lumabas ang code.</p>
+
+        <div class="result" id="result">
+          <div class="result-top">
+            <span class="box-label">Reference code</span>
+            <span class="stamp" id="stamp">HINTAY</span>
+          </div>
+          <div class="code-row">
+            <output class="code mono" id="code" aria-live="polite">———— ————</output>
+            <button type="button" class="btn btn-accent" id="copy-code" disabled>Kopyahin</button>
+          </div>
+          <p class="result-note" id="result-note">Ang code ay nakatali sa number at sa Gmail na ginamit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ledger" id="talaan" aria-labelledby="ledger-title">
+      <div class="ledger-head">
+        <div>
+          <p class="eyebrow">TALAAN</p>
+          <h2 id="ledger-title">Mga nagawang code</h2>
+        </div>
+        <div class="ledger-actions">
+          <button type="button" class="btn btn-ghost" id="export">I-download CSV</button>
+          <button type="button" class="btn btn-ghost btn-danger" id="clear">Burahin lahat</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Code</th><th>Number</th><th>Gmail</th><th>Oras</th><th><span class="sr-only">Kopyahin</span></th></tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <p class="empty" id="empty">Walang naitala pa. Gumawa ng unang code sa itaas.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Kodigo · lokal sa device mo, walang server</span>
+      <span>gawa para sa mabilis na records</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="main.js"></script>
+</body>
+</html>
